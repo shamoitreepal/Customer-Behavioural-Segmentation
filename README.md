@@ -4,7 +4,7 @@
 
 This project analyses customer purchasing behaviour using the UCI Online Retail dataset. It combines customer segmentation, cohort retention analysis, churn prediction, historical customer value analysis, and retention strategy development.
 
-The objective is to identify meaningful customer groups, understand purchasing patterns, and generate actionable insights for customer retention.
+The objective is to identify meaningful customer groups, understand purchasing patterns, predict customer churn, and generate actionable insights for customer retention.
 
 ## 2. Dataset
 
@@ -30,6 +30,7 @@ Data cleaning involved handling missing customer IDs, removing duplicate records
 - Cluster evaluation
 - PCA visualisation
 - Customer profiling
+- Segmentation stability analysis using repeated subsampling and Adjusted Rand Index (ARI)
 
 ### B. Customer Retention
 
@@ -42,7 +43,7 @@ Data cleaning involved handling missing customer IDs, removing duplicate records
 - Defined churn using a 90-day inactivity period
 - Logistic Regression
 - Random Forest
-- Train-test evaluation
+- Held-out train-test evaluation
 - ROC-AUC, PR-AUC and accuracy comparison
 
 ### D. Model Explainability
@@ -74,6 +75,8 @@ Data cleaning involved handling missing customer IDs, removing duplicate records
 - K-Means clusters: 2
 - K-Means silhouette score: 0.367
 - Variance explained by first two PCA components: 80.9%
+- Mean Adjusted Rand Index across 10 repeated 80% samples: **0.988**
+- The clustering demonstrated high agreement under repeated subsampling.
 
 ### Churn Prediction
 
@@ -146,23 +149,4 @@ Download the UCI Online Retail dataset and place `Online_Retail.xlsx` inside `da
 
 ### Run the notebook
 
-Open `notebooks/customer_segmentation.ipynb` and execute the analysis cells in order to generate the processed data and dashboard files.
-
-### Launch the dashboard
-
-```bash
-streamlit run app.py
-```
-
-## 9. Limitations
-
-- The dataset covers a limited historical period.
-- Churn is operationally defined as 90 days without a subsequent purchase.
-- Historical customer value is descriptive, not a predictive lifetime value estimate.
-- Model performance reflects the available dataset and evaluation split.
-- SHAP explanations indicate model contributions, not causal relationships.
-- Retention priorities are analytical recommendations; intervention effectiveness has not been experimentally tested.
-
-## 10. Project Objective
-
-The project demonstrates an end-to-end customer analytics workflow, connecting transactional data processing, behavioural segmentation, predictive modelling, model explainability, and business-oriented customer retention analysis.
+Open `notebooks/customer_segmentation.ipynb` and execute the analysis cells in order to generate the processed
